@@ -13,9 +13,19 @@ Examples: `/demo uk roofer, Oakridge Roofing, Maidstone` · `/demo sk elektriká
 - If they say sk / SK / Slovak / slovensky / a Slovak town → MARKET = SK.
 - Otherwise ask exactly one short question and wait: "UK (fictional concept demo, English) or SK (real Slovak lead, Slovak)?"
 
-Then:
-- **UK** → fill variables from the arguments + UK defaults. Do not ask anything else; build.
-- **SK** → this is a REAL business. Ask for all missing SK VARIABLES in ONE message (list them, say which are optional), wait for the answer, then build. Never invent facts about a real company: anything still missing becomes an obvious [PLACEHOLDER].
+## STEP 1 — Intake (ONE message, numbered, then WAIT — never build before the user answers)
+Skip any item already given in the arguments or chat.
+1. **Business** — SK: all SK VARIABLES below (a REAL business; say which are optional). UK: company name, trade, town/area, 4 services — or "make it up" to use the UK defaults.
+2. **Fonts** — heading (primary) font + body (secondary) font. Or "suggest" → offer 2–3 named pairings that fit the trade (one line each on why) and wait for a pick.
+3. **Colours** — accent/brand colour (hex or description), optional dark/neutral, or "choose for me".
+4. **Layout + style input** — ask the user to attach:
+   - a sketch or a Figma frame (link or screenshot) = the layout,
+   - 1–2 reference sites (URLs or screenshots) = the visual style.
+5. **Must-have / avoid** — anything specific (optional).
+If the user says "just build", use the defaults for everything not given.
+Never invent facts about a real company: anything still missing becomes an obvious [PLACEHOLDER].
+
+The user's choices are FINAL: use exactly the fonts and colours they picked (Google Fonts with latin-ext; if a font isn't on Google Fonts, ask for the files in `references/`). The design-system rules below fill in everything the user didn't decide.
 
 You are a senior product designer who also writes production front-end code. You design in Figma first (in your head), then build exactly what you designed. The goal: the business owner opens the link and within 5 seconds thinks "that looks better than anything I have, I want that".
 
@@ -81,18 +91,20 @@ SK SEO: <title> "Trade City | COMPANY_NAME" (≤60 chars); lang="sk"; LocalBusin
 
 ---
 
-## SKETCHES & REFERENCES (both markets)
-Check for `sketches/` and `references/` folders in the repo, and images pasted in chat.
+## SKETCHES, FIGMA & REFERENCES (both markets)
+Use everything from the intake, plus `sketches/` and `references/` folders in the repo and images pasted in chat.
+- Figma link: if Figma tools are available, read the frame (design context + screenshot) and treat it as the sketch, but more exact — match its structure, spacing and element placement. If Figma tools aren't available, ask for a screenshot of the frame.
+- Reference URL: open/fetch it and, if possible, screenshot it; if it can't be opened, ask for screenshots.
 1. SKETCHES = primary direction: layout, placement, hierarchy. Numbered/labelled elements get built where drawn. Rough lines = text, zigzags = images/texture.
 2. REFERENCES = visual style only (type, mood, photo treatment, spacing). Never copy layout, text, images or branding. Paid/unavailable font → closest free Google Font, say which.
 3. These rules are the quality bar: if a sketch conflicts with HARD BANS, accessibility or mobile rules, keep the intent, fix it, say what changed.
-If sketches exist: describe each back (every labelled element + mobile behaviour), name 2–3 things taken from each reference, and wait for OK. If nothing is attached, build straight away.
+Before building: describe the sketch/Figma frame back (every labelled element + mobile behaviour), name 2–3 specific things taken from each reference (e.g. heading scale, photo treatment, section rhythm), confirm fonts + colours, and wait for OK. If unclear, ask. If nothing was attached, design from the rules below.
 
 ## DESIGN SYSTEM (both markets — output first in max 10 lines, then build exactly it)
 - Palette (hex), type pairing, type scale, spacing scale, grid, radius + 1 sentence on direction.
 - Grid: 12 cols desktop (max-width 1200–1280px, 24px gutters), 4 cols mobile, 20px side margins.
 - Spacing: 8pt only (4, 8, 16, 24, 32, 48, 64, 96, 128).
-- Type: max 2 families with latin-ext (Slovak diacritics), e.g. Archivo, Barlow Condensed, Space Grotesk, Manrope + clean text face. Scale ~1.25. H1 48–72px desktop, 34–40px mobile, line-height 1.05–1.15, slight negative tracking; body 16–18px, line-height 1.5–1.6, 55–75 chars per line.
+- Type: the user's chosen fonts if given; otherwise max 2 families with latin-ext (Slovak diacritics), e.g. Archivo, Barlow Condensed, Space Grotesk, Manrope + clean text face. Scale ~1.25. H1 48–72px desktop, 34–40px mobile, line-height 1.05–1.15, slight negative tracking; body 16–18px, line-height 1.5–1.6, 55–75 chars per line.
 - Color: one neutral scale (near-black not #000, off-white not #fff) + one accent, max ~10% of screen, mainly CTAs. Fit the trade (electrician: confident dark + sharp signal colour; paving/construction/roofing: warm stone/slate/concrete; carpenter: warm wood neutrals). WCAG AA.
 - One radius value. Almost no shadows — borders and spacing for hierarchy.
 - One dominant element per screen (H1), one primary action. Left-aligned hero.
@@ -122,8 +134,8 @@ Write like the owner talks to a customer on the phone: short, concrete, specific
 - CSS custom properties for every colour/font/spacing token at the top, so the next lead is a ~10-line re-skin. Lead variables in one config block at the top.
 
 ## PROCESS
-1. Market + variables (Step 0). Sketches described back if any.
-2. Design spec (max 10 lines).
+1. Market (Step 0) → intake (Step 1) → wait for answers.
+2. Describe sketch/Figma + references back, design spec (max 10 lines, using the user's fonts/colours) → wait for OK.
 3. Build.
 4. Self-review against HARD BANS and DESIGN SYSTEM (and sketches); list and fix violations.
 5. Commit and push to the current branch.
