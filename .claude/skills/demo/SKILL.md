@@ -24,7 +24,7 @@ You are a senior product designer who also writes production front-end code. You
 ## UK VARIABLES (fictional concept site — never presented as client work)
 - COMPANY_NAME: from arguments, else invent a plausible fictional name for the trade
 - TRADE: from arguments / repo name (e.g. "UKdemo-roofers" = roofer), else Electrician
-- SERVICES (4): the 4 most common paid jobs for that trade
+- SERVICES (4): the 4 most common paid jobs for that trade (roofer e.g.: roof repairs & leaks; re-roofing; flat roofs (EPDM/GRP); chimney, fascias, soffits & guttering)
 - AREA: from arguments, else Maidstone & across Kent
 - PHONE: 01632 960 418 · MOBILE: 07700 900 418 (Ofcom fictional ranges — keep them)
 - EMAIL: hello@<company-slug>.example
